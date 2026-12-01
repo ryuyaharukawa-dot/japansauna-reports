@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自社工場新設 稟議サマリー — JapanSauna</title>
+<style>
+  :root{
+    --ink:#15171a; --body:#33383d; --muted:#787f87;
+    --line:#d9dde1; --line2:#eceef1; --bg:#fff; --soft:#f6f7f9;
+    --accent:#0f4c81; --warn:#9a6200; --ok:#1d6b3f; --ng:#9b2c2c;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    color:var(--body); background:var(--soft); line-height:1.65; margin:0;
+    font-size:15px; -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:860px; margin:0 auto; background:var(--bg); padding:44px 52px 56px;
+    box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 32px rgba(0,0,0,.05);}
+
+  /* header */
+  .eyebrow{font-size:.7rem; font-weight:700; letter-spacing:.14em; color:var(--muted);}
+  h1{font-size:1.72rem; font-weight:700; color:var(--ink); line-height:1.25; margin:6px 0 8px; letter-spacing:-.01em;}
+  .meta{font-size:.78rem; color:var(--muted); padding-bottom:22px; border-bottom:2px solid var(--ink);}
+
+  /* decision block */
+  .decide{border:1px solid var(--line); border-left:4px solid var(--accent);
+    background:#fafbfc; padding:20px 24px; margin:26px 0 30px;}
+  .decide .lbl{font-size:.7rem; font-weight:700; letter-spacing:.12em; color:var(--accent); margin-bottom:8px;}
+  .decide p{margin:0; font-size:1.02rem; color:var(--ink); font-weight:600; line-height:1.6;}
+  .decide .sub{margin-top:10px; font-size:.84rem; font-weight:400; color:var(--body);}
+
+  h2{font-size:.76rem; font-weight:700; letter-spacing:.12em; color:var(--muted);
+    margin:36px 0 14px; padding-bottom:7px; border-bottom:1px solid var(--line);}
+
+  /* KPI */
+  .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line2);
+    border:1px solid var(--line2); margin:0 0 4px;}
+  .kpi{background:var(--bg); padding:16px 14px;}
+  .kpi .k{font-size:.72rem; color:var(--muted); font-weight:600; margin-bottom:5px;}
+  .kpi .v{font-size:1.32rem; font-weight:700; color:var(--ink); line-height:1.2; letter-spacing:-.02em;}
+  .kpi .v small{font-size:.76rem; font-weight:600; color:var(--body); letter-spacing:0;}
+  .kpi .n{font-size:.68rem; color:var(--muted); margin-top:4px;}
+
+  table{width:100%; border-collapse:collapse; font-size:.84rem; margin:0 0 6px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  thead th{background:#f2f4f6; font-size:.76rem; color:var(--ink); font-weight:700; white-space:nowrap;}
+  tbody th{background:#fbfcfd; font-weight:600; color:var(--ink); width:30%;}
+  td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .win{color:var(--ok); font-weight:700;}
+  .lose{color:var(--ng); font-weight:600;}
+  .pick{background:#f0f6fb !important;}
+  caption{caption-side:bottom; text-align:left; font-size:.72rem; color:var(--muted); padding-top:7px;}
+
+  ol.acts{counter-reset:a; list-style:none; padding:0; margin:0;}
+  ol.acts li{counter-increment:a; position:relative; padding:11px 0 11px 40px; border-bottom:1px solid var(--line2); font-size:.87rem;}
+  ol.acts li:last-child{border-bottom:none;}
+  ol.acts li::before{content:counter(a); position:absolute; left:0; top:11px;
+    width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff;
+    font-size:.72rem; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  ol.acts strong{color:var(--ink);}
+  .tag{display:inline-block; font-size:.67rem; font-weight:700; padding:1px 7px; border-radius:3px; margin-left:6px; vertical-align:1px;}
+  .t-ng{background:#fdeaea; color:var(--ng);} .t-wa{background:#fdf3e0; color:var(--warn);}
+
+  .note{font-size:.78rem; color:var(--muted); background:var(--soft);
+    border-left:3px solid var(--line); padding:11px 15px; margin:18px 0 0;}
+  .foot{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.74rem; color:var(--muted);}
+  .foot a{color:var(--accent);}
+
+  @media(max-width:700px){
+    .sheet{padding:28px 20px 40px;} h1{font-size:1.32rem;}
+    .kpis{grid-template-columns:repeat(2,1fr);} table{font-size:.79rem;}
+    th,td{padding:7px 9px;} tbody th{width:38%;}
+  }
+  @media print{
+    body{background:#fff; font-size:10pt;} .sheet{box-shadow:none; max-width:100%; padding:0;}
+    h2{margin-top:18pt;} .kpi .v{font-size:13pt;}
+    table,.decide,.kpis{page-break-inside:avoid;}
+    thead th,tbody th,.pick,.decide{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="eyebrow">投資稟議サマリー</div>
+  <h1>群馬・太田 自社工場の新設について</h1>
+  <div class="meta">JapanSauna／2026年11月30日　作成：春川　宛：経営陣</div>
+
+  <div class="decide">
+    <div class="lbl">ご判断いただきたいこと</div>
+    <p>群馬県太田市に自社工場を新設する（土地取得＋建築）。総額約2,000万円のうち、JapanSaunaの出資を<strong>880〜1,200万円</strong>とし、出資比率どおりの持分を取得する。</p>
+    <div class="sub">提携先のハーメック加藤社長が新会社を設立し、共同で工場を保有・運営する。残額は加藤さん側が出資。</div>
+  </div>
+
+  <h2>投資の効果</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="k">月産台数（JS向け）</div><div class="v">4 → 15<small> 台</small></div><div class="n">別枠でOEM 10〜15台</div></div>
+    <div class="kpi"><div class="k">年間増加効果</div><div class="v">1.1<small> 億円</small></div><div class="n">粗利ベース</div></div>
+    <div class="kpi"><div class="k">回収期間</div><div class="v">8〜10<small> ヶ月</small></div><div class="n">建築6ヶ月＋増産を反映</div></div>
+    <div class="kpi"><div class="k">JS出資額</div><div class="v">880〜1,200<small> 万円</small></div><div class="n">持分30〜50%＋機材</div></div>
+  </div>
+  <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0;">売上のボトルネックは生産能力。現状は月4台しか作れず、受注を取り切れていない。原価率も65%→60%に改善する。</p>
+
+  <h2>賃貸ではなく購入とする理由</h2>
+  <p style="font-size:.85rem;margin:0 0 10px;">太田市内に賃貸倉庫の候補（87坪・月額28.6万円）も検討したが、以下の理由で購入が有利と判断した。</p>
+  <table>
+    <thead><tr><th></th><th style="width:26%">賃貸＋改修</th><th style="width:26%">購入（持分50%）</th></tr></thead>
+    <tbody>
+      <tr><th>JS初期支出</th><td class="num">1,044万円</td><td class="num pick">1,200万円</td></tr>
+      <tr><th>3年間の累計支出</th><td class="num lose">2,102万円</td><td class="num pick win">1,244万円</td></tr>
+      <tr><th>手元に残る資産</th><td><span class="lose">なし</span>（改修費は消える）</td><td class="pick"><span class="win">土地・建物</span></td></tr>
+      <tr><th>撤退する場合の損失</th><td class="num lose">830万円</td><td class="num pick win">357万円</td></tr>
+      <tr><th>月産の上限</th><td><span class="lose">12台</span>（87坪・増床不可）</td><td class="pick"><span class="win">制約なし</span>（設計自由）</td></tr>
+    </tbody>
+    <caption>賃貸は毎月28.6万円が出続けるため、3年で累計支出が購入を上回る。改修費510万円は他人の建物への投資で残らず、退去時に原状回復243万円が追加で発生する。</caption>
+  </table>
+  <p style="font-size:.85rem;margin:12px 0 0;"><strong style="color:var(--ink)">決定的な点：</strong>賃貸候補は87坪で月12台が限界。目標の月15台（＋OEM 10〜15台）に面積が足りず、増床もできない。<strong style="color:var(--ink)">賃貸ではそもそも目標を達成できない。</strong></p>
+
+  <h2>JS出資額の考え方</h2>
+  <table>
+    <thead><tr><th>JS出資比率</th><th>JS出資額</th><th>5年後の実質負担</th><th>撤退時の損失</th></tr></thead>
+    <tbody>
+      <tr><th style="width:auto">持分 50%</th><td class="num">1,200万円</td><td class="num">447万円</td><td class="num">357万円</td></tr>
+      <tr class="pick"><th style="width:auto">持分 30%</th><td class="num">880万円</td><td class="num win">268万円</td><td class="num win">214万円</td></tr>
+      <tr><th style="width:auto">持分なし（参考）</th><td class="num">2,000万円</td><td class="num lose">1,745万円</td><td class="num lose">1,600万円</td></tr>
+    </tbody>
+    <caption>いずれも機材400万円を含む。実質負担＝支出累計から売却可能な資産価値を差し引いた額（土地は簿価の85%、建物は40%で保守的に評価）。生産能力による便益は業務委託契約から生じるため出資比率とは連動せず、出資は少ないほどJSに有利。</caption>
+  </table>
+  <div class="note"><strong>出資するのに持分を取らない形だけは避ける必要がある。</strong>この場合のみ賃貸より不利になる。出資比率どおりの持分を登記・書面で確定することが本件の必須条件。</div>
+
+  <h2>主なリスクと対応</h2>
+  <table>
+    <thead><tr><th style="width:34%">リスク</th><th>対応</th></tr></thead>
+    <tbody>
+      <tr><th>増産分を売り切れるか</th><td>現状は月4台ペース。月15台は約4倍となるため、広告・営業体制の拡充が前提。販売が追いつかなければ効果は比例して縮小する</td></tr>
+      <tr><th>加藤さんへの依存</th><td>工場を稼働させられるのは加藤さんのチームのみ。持分を保有しても生産の継続は守れないため、<strong>優先生産枠（JS向け月15台）・最低生産台数保証・契約期間</strong>を契約条項で担保する</td></tr>
+      <tr><th>同業他社のOEM生産</th><td>加藤さん新会社は同業のaplus社からもOEMを受ける意向。JS向けの生産枠を侵食しないことの担保と、施設利用料の収受を交渉する</td></tr>
+      <tr><th>投資額2,000万円の妥当性</th><td>この金額は月産12台規模を前提とした概算。月25〜30台（必要面積190〜225坪）では収まらない可能性があり、再見積りが必要<span class="tag t-wa">未実施</span></td></tr>
+      <tr><th>共有不動産の出口</th><td>共有持分は売却に共有者の同意を要する。買取条項・先買権を契約時に定める</td></tr>
+    </tbody>
+  </table>
+
+  <h2>決議前に確定させること</h2>
+  <ol class="acts">
+    <li><strong>加藤社長との面談</strong>（MySaunaとの契約状況、現場の受け止め、本プロジェクトへの影響）<span class="tag t-ng">最優先・未実施</span><br><span style="font-size:.8rem;color:var(--muted)">10年単位で資産を保有する判断の前提となるため、ここを先に確認する</span></li>
+    <li><strong>加藤さん側の出資可否と金額</strong>。これによりJS出資額（880〜1,200万円）が確定する</li>
+    <li><strong>月25〜30台規模での投資額・建築期間の再見積り</strong>。2,000万円・6ヶ月という前提の検証</li>
+  </ol>
+
+  <div class="foot">
+    詳細な試算根拠（賃貸との比較、回収期間のランプアップ計算、持分別シミュレーション）は詳細版レポートに記載。<br>
+    詳細版：<a href="https://ryuyaharukawa-dot.github.io/japansauna-reports/hamekku-factory-investment-report-2026-11-27.html">群馬・太田工場 投資判断レポート</a><br>
+    本資料の数値はヒアリング内容に基づく試算であり、確定値ではない。回収期間は粗利ベースで算定しており、販管費（広告費・人件費）を控除した営業利益ベースでは期間が延びる。改修工事費・機材費は実見積り未取得。
+  </div>
+
+</div>
+</body>
+</html>
