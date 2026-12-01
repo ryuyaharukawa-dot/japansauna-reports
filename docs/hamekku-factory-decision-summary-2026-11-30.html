@@ -19,12 +19,10 @@
   .sheet{max-width:860px; margin:0 auto; background:var(--bg); padding:44px 52px 56px;
     box-shadow:0 1px 3px rgba(0,0,0,.06),0 8px 32px rgba(0,0,0,.05);}
 
-  /* header */
   .eyebrow{font-size:.7rem; font-weight:700; letter-spacing:.14em; color:var(--muted);}
   h1{font-size:1.72rem; font-weight:700; color:var(--ink); line-height:1.25; margin:6px 0 8px; letter-spacing:-.01em;}
   .meta{font-size:.78rem; color:var(--muted); padding-bottom:22px; border-bottom:2px solid var(--ink);}
 
-  /* decision block */
   .decide{border:1px solid var(--line); border-left:4px solid var(--accent);
     background:#fafbfc; padding:20px 24px; margin:26px 0 30px;}
   .decide .lbl{font-size:.7rem; font-weight:700; letter-spacing:.12em; color:var(--accent); margin-bottom:8px;}
@@ -34,7 +32,16 @@
   h2{font-size:.76rem; font-weight:700; letter-spacing:.12em; color:var(--muted);
     margin:36px 0 14px; padding-bottom:7px; border-bottom:1px solid var(--line);}
 
-  /* KPI */
+  /* structure diagram */
+  .org{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:14px;
+    border:1px solid var(--line2); background:#fbfcfd; padding:18px 20px; margin-bottom:6px;}
+  .node{border:1px solid var(--line); background:var(--bg); padding:11px 14px; text-align:center;}
+  .node .t{font-size:.86rem; font-weight:700; color:var(--ink);}
+  .node .d{font-size:.7rem; color:var(--muted); margin-top:3px; line-height:1.45;}
+  .node.main{border:2px solid var(--accent); background:#f4f8fc;}
+  .arrow{font-size:.68rem; color:var(--muted); text-align:center; white-space:nowrap; font-weight:600;}
+  .org .span2{grid-column:1 / -1; margin-top:4px;}
+
   .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line2);
     border:1px solid var(--line2); margin:0 0 4px;}
   .kpi{background:var(--bg); padding:16px 14px;}
@@ -62,9 +69,13 @@
   ol.acts strong{color:var(--ink);}
   .tag{display:inline-block; font-size:.67rem; font-weight:700; padding:1px 7px; border-radius:3px; margin-left:6px; vertical-align:1px;}
   .t-ng{background:#fdeaea; color:var(--ng);} .t-wa{background:#fdf3e0; color:var(--warn);}
+  .t-ok{background:#e6f4ec; color:var(--ok);}
 
   .note{font-size:.78rem; color:var(--muted); background:var(--soft);
     border-left:3px solid var(--line); padding:11px 15px; margin:18px 0 0;}
+  .alert{font-size:.82rem; color:#5c2020; background:#fdf6f6;
+    border-left:3px solid var(--ng); padding:13px 16px; margin:18px 0 0;}
+  .alert strong{color:var(--ng);}
   .foot{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.74rem; color:var(--muted);}
   .foot a{color:var(--accent);}
 
@@ -72,12 +83,13 @@
     .sheet{padding:28px 20px 40px;} h1{font-size:1.32rem;}
     .kpis{grid-template-columns:repeat(2,1fr);} table{font-size:.79rem;}
     th,td{padding:7px 9px;} tbody th{width:38%;}
+    .org{grid-template-columns:1fr;} .arrow{transform:rotate(90deg); padding:2px 0;}
   }
   @media print{
     body{background:#fff; font-size:10pt;} .sheet{box-shadow:none; max-width:100%; padding:0;}
     h2{margin-top:18pt;} .kpi .v{font-size:13pt;}
-    table,.decide,.kpis{page-break-inside:avoid;}
-    thead th,tbody th,.pick,.decide{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    table,.decide,.kpis,.org{page-break-inside:avoid;}
+    thead th,tbody th,.pick,.decide,.node.main,.alert{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
   }
 </style>
 </head>
@@ -90,69 +102,92 @@
 
   <div class="decide">
     <div class="lbl">ご判断いただきたいこと</div>
-    <p>群馬県太田市に自社工場を新設する（土地取得＋建築）。総額約2,000万円のうち、JapanSaunaの出資を<strong>880〜1,200万円</strong>とし、出資比率どおりの持分を取得する。</p>
-    <div class="sub">提携先のハーメック加藤社長が新会社を設立し、共同で工場を保有・運営する。残額は加藤さん側が出資。</div>
+    <p>JapanSaunaが製造子会社を新設し、群馬県太田市に自社工場を取得する（土地＋建築＋機材で約2,000万円）。JSの出資は<strong>408〜800万円</strong>とし、株式の過半数を保有する。</p>
+    <div class="sub">新会社は従業員を直接雇用して製造を行う。提携先のハーメック加藤社長には技術提供の対価として少数株式を持ってもらう。</div>
   </div>
+
+  <h2>想定する体制</h2>
+  <div class="org">
+    <div class="node main"><div class="t">JapanSauna</div><div class="d">株式の過半数を保有</div></div>
+    <div class="arrow">出資 →</div>
+    <div class="node"><div class="t">製造子会社（新設）</div><div class="d">土地・建物を保有<br>従業員を直接雇用<br>JS向け＋OEMを製造</div></div>
+    <div class="node span2" style="border-style:dashed"><div class="t">加藤社長（ハーメック）</div><div class="d">少数株主として参画。技術提供・立ち上げ支援を担う</div></div>
+  </div>
+  <p style="font-size:.8rem;color:var(--muted);margin:8px 0 0;">製造機能を自社グループ内に持つ形になるため、OEM受注分の利益もJSの連結に帰属する。</p>
 
   <h2>投資の効果</h2>
   <div class="kpis">
     <div class="kpi"><div class="k">月産台数（JS向け）</div><div class="v">4 → 15<small> 台</small></div><div class="n">別枠でOEM 10〜15台</div></div>
-    <div class="kpi"><div class="k">年間増加効果</div><div class="v">1.1<small> 億円</small></div><div class="n">粗利ベース</div></div>
+    <div class="kpi"><div class="k">年間増加効果</div><div class="v">1.1<small> 億円</small></div><div class="n">粗利ベース・JS向けのみ</div></div>
     <div class="kpi"><div class="k">回収期間</div><div class="v">8〜10<small> ヶ月</small></div><div class="n">建築6ヶ月＋増産を反映</div></div>
-    <div class="kpi"><div class="k">JS出資額</div><div class="v">880〜1,200<small> 万円</small></div><div class="n">持分30〜50%＋機材</div></div>
+    <div class="kpi"><div class="k">JS出資額</div><div class="v">408〜800<small> 万円</small></div><div class="n">借入の活用有無による</div></div>
   </div>
-  <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0;">売上のボトルネックは生産能力。現状は月4台しか作れず、受注を取り切れていない。原価率も65%→60%に改善する。</p>
+  <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0;">売上のボトルネックは生産能力。現状は月4台しか作れず、受注を取り切れていない。原価率も65%→60%に改善する。<strong style="color:var(--ok)">OEM受注分（月10〜15台）の利益は上記に含んでおらず、追加のアップサイドとなる。</strong></p>
 
-  <h2>賃貸ではなく購入とする理由</h2>
-  <p style="font-size:.85rem;margin:0 0 10px;">太田市内に賃貸倉庫の候補（87坪・月額28.6万円）も検討したが、以下の理由で購入が有利と判断した。</p>
+  <h2>資金構成とJSの出資額</h2>
+  <p style="font-size:.85rem;margin:0 0 10px;">新会社が土地を担保に借入を行えば、JSの現金支出を大きく圧縮できる。</p>
   <table>
-    <thead><tr><th></th><th style="width:26%">賃貸＋改修</th><th style="width:26%">購入（持分50%）</th></tr></thead>
+    <thead><tr><th>資金構成</th><th>資本金</th><th>JS 51%</th><th>JS 67%</th></tr></thead>
     <tbody>
-      <tr><th>JS初期支出</th><td class="num">1,044万円</td><td class="num pick">1,200万円</td></tr>
+      <tr><th style="width:auto">借入なし（全額自己資金）</th><td class="num">2,000万円</td><td class="num">1,020万円</td><td class="num">1,340万円</td></tr>
+      <tr class="pick"><th style="width:auto">借入1,200万円を活用</th><td class="num">800万円</td><td class="num win">408万円</td><td class="num win">536万円</td></tr>
+    </tbody>
+    <caption>総額2,000万円の内訳は土地600・建物1,000・機材400（いずれも概算）。借入は日本政策金融公庫の創業融資等を想定、土地を担保に供する。実行可能性は金融機関への確認が必要。</caption>
+  </table>
+
+  <h2>持株比率をいくらにするか</h2>
+  <table>
+    <thead><tr><th>JS持株</th><th>加藤社長</th><th>JSが単独で決められること</th></tr></thead>
+    <tbody>
+      <tr><th style="width:18%">51%</th><td style="width:16%">49%</td><td>取締役の選解任、配当、決算承認（普通決議）<br><span class="lose">定款変更・事業譲渡・解散・新株発行は加藤社長が拒否できる</span></td></tr>
+      <tr class="pick"><th style="width:18%">67%以上</th><td>33%未満</td><td><span class="win">上記に加え、特別決議事項もすべて単独で決定可能</span></td></tr>
+    </tbody>
+    <caption>株主総会の特別決議には2/3以上の賛成が必要なため、1/3超（33.4%）を保有する株主は拒否権を持つ。借入を活用する場合、51%と67%の出資額の差は128万円にとどまる。</caption>
+  </table>
+  <div class="note"><strong>推奨：67%以上。</strong>出資額の差が小さく、意思決定の自由度が大きく変わるため。ただし加藤社長の受け入れ可否は要交渉。</div>
+
+  <h2>賃貸ではなく取得とする理由</h2>
+  <p style="font-size:.85rem;margin:0 0 10px;">太田市内に賃貸倉庫の候補（87坪・月額28.6万円）も検討したが、以下の理由で取得が有利と判断した。</p>
+  <table>
+    <thead><tr><th></th><th style="width:26%">賃貸＋改修</th><th style="width:26%">取得</th></tr></thead>
+    <tbody>
       <tr><th>3年間の累計支出</th><td class="num lose">2,102万円</td><td class="num pick win">1,244万円</td></tr>
       <tr><th>手元に残る資産</th><td><span class="lose">なし</span>（改修費は消える）</td><td class="pick"><span class="win">土地・建物</span></td></tr>
       <tr><th>撤退する場合の損失</th><td class="num lose">830万円</td><td class="num pick win">357万円</td></tr>
       <tr><th>月産の上限</th><td><span class="lose">12台</span>（87坪・増床不可）</td><td class="pick"><span class="win">制約なし</span>（設計自由）</td></tr>
     </tbody>
-    <caption>賃貸は毎月28.6万円が出続けるため、3年で累計支出が購入を上回る。改修費510万円は他人の建物への投資で残らず、退去時に原状回復243万円が追加で発生する。</caption>
+    <caption>賃貸は毎月28.6万円が出続けるため、3年で累計支出が取得を上回る。改修費510万円は他人の建物への投資で残らず、退去時に原状回復243万円が追加で発生する。比較は出資比率50%相当で算定。</caption>
   </table>
   <p style="font-size:.85rem;margin:12px 0 0;"><strong style="color:var(--ink)">決定的な点：</strong>賃貸候補は87坪で月12台が限界。目標の月15台（＋OEM 10〜15台）に面積が足りず、増床もできない。<strong style="color:var(--ink)">賃貸ではそもそも目標を達成できない。</strong></p>
 
-  <h2>JS出資額の考え方</h2>
-  <table>
-    <thead><tr><th>JS出資比率</th><th>JS出資額</th><th>5年後の実質負担</th><th>撤退時の損失</th></tr></thead>
-    <tbody>
-      <tr><th style="width:auto">持分 50%</th><td class="num">1,200万円</td><td class="num">447万円</td><td class="num">357万円</td></tr>
-      <tr class="pick"><th style="width:auto">持分 30%</th><td class="num">880万円</td><td class="num win">268万円</td><td class="num win">214万円</td></tr>
-      <tr><th style="width:auto">持分なし（参考）</th><td class="num">2,000万円</td><td class="num lose">1,745万円</td><td class="num lose">1,600万円</td></tr>
-    </tbody>
-    <caption>いずれも機材400万円を含む。実質負担＝支出累計から売却可能な資産価値を差し引いた額（土地は簿価の85%、建物は40%で保守的に評価）。生産能力による便益は業務委託契約から生じるため出資比率とは連動せず、出資は少ないほどJSに有利。</caption>
-  </table>
-  <div class="note"><strong>出資するのに持分を取らない形だけは避ける必要がある。</strong>この場合のみ賃貸より不利になる。出資比率どおりの持分を登記・書面で確定することが本件の必須条件。</div>
-
   <h2>主なリスクと対応</h2>
   <table>
-    <thead><tr><th style="width:34%">リスク</th><th>対応</th></tr></thead>
+    <thead><tr><th style="width:32%">リスク</th><th>対応</th></tr></thead>
     <tbody>
+      <tr><th>加藤社長の関与形態<span class="tag t-ng">最重要</span></th><td>ハーメック社は神戸メディケア・MySauna以外の受託を受けられない契約のため、加藤社長は表に出ることを望んでいない。しかし<strong>取締役に就任しないと経営関与の根拠がなく、個人での業務委託は競業避止に抵触する可能性がある</strong>。進める前にハーメック社の契約書を確認し、弁護士の見解を得る</td></tr>
+      <tr><th>技術の承継</th><td>新会社が直接雇用する以上、加藤社長の技術を自社人材に移転できるかが成否を分ける。万一関与が終わっても製造を継続できる体制（マニュアル化・多能工化）を立ち上げ時から組み込む</td></tr>
       <tr><th>増産分を売り切れるか</th><td>現状は月4台ペース。月15台は約4倍となるため、広告・営業体制の拡充が前提。販売が追いつかなければ効果は比例して縮小する</td></tr>
-      <tr><th>加藤さんへの依存</th><td>工場を稼働させられるのは加藤さんのチームのみ。持分を保有しても生産の継続は守れないため、<strong>優先生産枠（JS向け月15台）・最低生産台数保証・契約期間</strong>を契約条項で担保する</td></tr>
-      <tr><th>同業他社のOEM生産</th><td>加藤さん新会社は同業のaplus社からもOEMを受ける意向。JS向けの生産枠を侵食しないことの担保と、施設利用料の収受を交渉する</td></tr>
-      <tr><th>投資額2,000万円の妥当性</th><td>この金額は月産12台規模を前提とした概算。月25〜30台（必要面積190〜225坪）では収まらない可能性があり、再見積りが必要<span class="tag t-wa">未実施</span></td></tr>
-      <tr><th>共有不動産の出口</th><td>共有持分は売却に共有者の同意を要する。買取条項・先買権を契約時に定める</td></tr>
+      <tr><th>投資額2,000万円の妥当性</th><td>月産12台規模を前提とした概算。月25〜30台（必要面積190〜225坪）では収まらない可能性があり、再見積りが必要<span class="tag t-wa">未実施</span></td></tr>
+      <tr><th>同業他社からのOEM受注</th><td>新会社はaplus社からのOEMも受注する想定。<strong>利益はJS連結に帰属するためプラス要因</strong>だが、JS向けの生産枠を侵食しない運用ルールが必要<span class="tag t-ok">収益機会</span></td></tr>
     </tbody>
   </table>
 
   <h2>決議前に確定させること</h2>
   <ol class="acts">
-    <li><strong>加藤社長との面談</strong>（MySaunaとの契約状況、現場の受け止め、本プロジェクトへの影響）<span class="tag t-ng">最優先・未実施</span><br><span style="font-size:.8rem;color:var(--muted)">10年単位で資産を保有する判断の前提となるため、ここを先に確認する</span></li>
-    <li><strong>加藤さん側の出資可否と金額</strong>。これによりJS出資額（880〜1,200万円）が確定する</li>
+    <li><strong>ハーメック社の契約内容の確認と弁護士見解</strong><span class="tag t-ng">最優先・未実施</span><br><span style="font-size:.8rem;color:var(--muted)">加藤社長がどの形で関与できるかが決まらないと、体制そのものが組めない</span></li>
+    <li><strong>加藤社長との条件合意</strong>（持株比率、技術指導の対価、関与期間）</li>
     <li><strong>月25〜30台規模での投資額・建築期間の再見積り</strong>。2,000万円・6ヶ月という前提の検証</li>
+    <li><strong>借入の実行可能性の確認</strong>。新設法人での設備資金融資について金融機関に当たる</li>
   </ol>
 
+  <div class="alert">
+    <strong>最大のリスクについて補足します。</strong>加藤社長の関与が契約上問題となり関与を解消せざるを得なくなった場合、JSは投資した工場と雇用した従業員を抱えたまま技術の中核を失います。この一点が本件の成否を左右するため、投資の実行前に法的な整理を完了させることを前提条件としたいと考えています。
+  </div>
+
   <div class="foot">
-    詳細な試算根拠（賃貸との比較、回収期間のランプアップ計算、持分別シミュレーション）は詳細版レポートに記載。<br>
+    詳細な試算根拠（賃貸との比較、回収期間のランプアップ計算、出資比率別シミュレーション）は詳細版レポートに記載。<br>
     詳細版：<a href="https://ryuyaharukawa-dot.github.io/japansauna-reports/hamekku-factory-investment-report-2026-11-27.html">群馬・太田工場 投資判断レポート</a><br>
-    本資料の数値はヒアリング内容に基づく試算であり、確定値ではない。回収期間は粗利ベースで算定しており、販管費（広告費・人件費）を控除した営業利益ベースでは期間が延びる。改修工事費・機材費は実見積り未取得。
+    本資料の数値はヒアリング内容に基づく試算であり、確定値ではない。回収期間は粗利ベースで算定しており、販管費（広告費・人件費）を控除した営業利益ベースでは期間が延びる。建築費・機材費は実見積り未取得。
   </div>
 
 </div>
